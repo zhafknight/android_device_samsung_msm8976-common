@@ -29,6 +29,26 @@ import /vendor/etc/init/hw/init.qcom.power.rc
 import /vendor/etc/init/hw/init.qcom.usb.rc
 import /vendor/etc/init/hw/init.target.rc
 
+on post-fs-data
+    # Camera vendor socket/dump dir (blobs patched from /data/misc/camera)
+    mkdir /data/vendor/qcam 0770 camera camera
+    restorecon_recursive /data/vendor/qcam
+
+    # Fingerprint TZ store path expected by legacy TA
+    mkdir /data/vendor/biometrics 0770 system system
+    mkdir /data/vendor/biometrics/fp 0770 system system
+    mkdir /data/vendor/biometrics/meta 0770 system system
+    mkdir /data/vendor/biometrics/type 0770 system system
+    mkdir /data/vendor/biometrics/bk 0770 system system
+    mkdir /data/biometrics 0770 system system
+    mount none /data/vendor/biometrics /data/biometrics bind
+
+    # Ensure pre-existing sensor calibration and tombstone subdirs carry proper labels
+    restorecon /data/iNemo_gbias.dat
+    restorecon /data/iNemoEngine_gbias.dat
+    restorecon /data/system/yas_lib.cfg
+    restorecon_recursive /data/tombstones
+
 on early-init
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
