@@ -205,6 +205,7 @@ TARGET_USES_INTERACTION_BOOST := true
 # Properties
 TARGET_PRODUCT_PROP += $(VENDOR_PATH)/product.prop
 TARGET_SYSTEM_PROP += $(VENDOR_PATH)/system.prop
+TARGET_VENDOR_PROP += $(VENDOR_PATH)/vendor.prop
 
 # Qualcomm
 BOARD_USES_QCOM_HARDWARE := true
@@ -234,7 +235,7 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(VENDOR_PATH)/sepolicy/private
 # Shims
 TARGET_LD_SHIM_LIBS := \
     /system/lib64/libsec-ril.so|libshims_rild_socket.so \
-    /system/vendor/lib64/libizat_core.so|libshims_get_process_name.so
+    /vendor/lib64/libizat_core.so|libshims_get_process_name.so
 
 # Verified Boot
 BOARD_AVB_ENABLE := false
