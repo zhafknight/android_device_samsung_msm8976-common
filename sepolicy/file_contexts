@@ -11,6 +11,8 @@
 /sys/devices(/platform)?/soc(@0|\.0)?/.*video4linux(/.*)?                                               u:object_r:sysfs_graphics:s0
 /sys/devices(/platform)?/soc(@0|\.0)?/.*video4linux/video[0-9]+/wakeup[0-9]+(/.*)?                      u:object_r:sysfs_wakeup:s0
 
+/data/vendor/qcam(/.*)?                                                                                  u:object_r:vendor_camera_data_file:s0
+
 # Codec2 (V4L2 Venus)
 /(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-service-v4l2                                u:object_r:mediacodec_exec:s0
 
